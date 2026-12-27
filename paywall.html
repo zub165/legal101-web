@@ -59,7 +59,7 @@ var CFG = {"appName": "Legal101", "priceLabel": "$4.99 USD", "paypalMeUrl": "htt
 (function(){
 var key=CFG.storageKey;
 function msg(type,text){var m=document.getElementById("msg");m.className="msg "+type;m.textContent=text}
-function safeNext(raw){if(!raw)return"./";try{var u=new URL(raw,location.origin);if(u.origin!==location.origin)return"./";return u.pathname+u.search+u.hash}catch(e){return"./"}}
+function safeNext(raw){if(!raw)return"app/";try{var u=new URL(raw,location.origin);if(u.origin!==location.origin)return"./";return u.pathname+u.search+u.hash}catch(e){return"./"}}
 var next=safeNext(new URLSearchParams(location.search).get("next"));
 function unlock(){try{localStorage.setItem(key,"1")}catch(e){}msg("ok","Access unlocked. Opening app...");setTimeout(function(){location.replace(next)},400)}
 if(localStorage.getItem(key)==="1"){document.getElementById("already").style.display="block";document.getElementById("openApp").href=next}
